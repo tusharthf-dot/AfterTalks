@@ -1,0 +1,28 @@
+# secrets — never commit these
+.env
+*.env
+!.env.example
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+
+# Node / frontend build
+node_modules/
+dist/
+
+# local data
+chroma_data/
+chroma_db/
+postgres_data/
+*.sqlite3
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.zip

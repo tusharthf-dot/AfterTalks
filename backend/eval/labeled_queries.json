@@ -1,0 +1,55 @@
+{
+  "description": "Hand-labeled retrieval evaluation set. Each query has one or more `relevant_contains` marker strings; a retrieved chunk counts as relevant if it contains any marker (case-insensitive). Markers are distinctive phrases verified to exist in exactly the passage that should be retrieved, so the labels are reproducible without hard-coding chunk indices (which change whenever chunking parameters change).",
+  "queries": [
+    {
+      "query": "How do I stop being so nervous and self-conscious when I speak?",
+      "relevant_contains": ["Have Something to Say", "Be Absorbed by Your Subject", "self-consciousness"],
+      "note": "Confidence before an audience (Ch. I)."
+    },
+    {
+      "query": "My delivery is flat and boring and everyone tunes out.",
+      "relevant_contains": ["cardinal and most common sin", "monotony"],
+      "note": "Monotony (Ch. II)."
+    },
+    {
+      "query": "How do I make the important words in a sentence stand out?",
+      "relevant_contains": ["matter of CONTRAST and COMPARISON", "mountain peak words"],
+      "note": "Emphasis and subordination (Ch. III)."
+    },
+    {
+      "query": "What is the value of pausing while I talk?",
+      "relevant_contains": ["silence made designedly eloquent", "Pause Creates Effective Suspense"],
+      "note": "Pause and power (Ch. VI)."
+    },
+    {
+      "query": "I just made a demand and my teammate got defensive.",
+      "relevant_contains": ["A demand without a reason is an order", "the strongest persuasion states"],
+      "note": "Persuasion and giving reasons (principles file)."
+    },
+    {
+      "query": "I criticized my coworker in front of the whole team and it went badly.",
+      "relevant_contains": ["criticizing a person in front of others", "Public criticism forces the listener"],
+      "note": "Empathy / public vs private criticism (principles file)."
+    },
+    {
+      "query": "How do I keep my cool when someone provokes me in an argument?",
+      "relevant_contains": ["A short pause before answering", "right after you have been provoked"],
+      "note": "Responding under pressure (principles file)."
+    },
+    {
+      "query": "After a fight I keep replaying the other person's faults. Is that useful?",
+      "relevant_contains": ["mistake a single incident for a lasting pattern", "it is rehearsal"],
+      "note": "Reflection and blind spots (principles file)."
+    },
+    {
+      "query": "I use words like maybe and I guess a lot. How do I sound more confident?",
+      "relevant_contains": ["Hedging words such as", "removal of the second kind of sentence"],
+      "note": "Confidence and hedging (principles file)."
+    },
+    {
+      "query": "How should I structure a piece of difficult feedback?",
+      "relevant_contains": ["what happened, how it affected", "Naming the specific behavior"],
+      "note": "Structure and clarity (principles file)."
+    }
+  ]
+}

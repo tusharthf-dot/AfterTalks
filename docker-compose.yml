@@ -1,0 +1,76 @@
+# One-command bring-up: postgres + chroma + backend + frontend.
+#
+#   cp .env.example .env   # then paste your Groq API key
+#   docker compose up --build
+#
+# First boot is slower than later ones: the backend embeds the corpus
+# (~1,300 chunks) into Chroma on startup if the collection is empty. Every
+# restart after that reconnects to the already-populated volumes and starts
+# fast. Frontend:  http://localhost:3000
+# Backend docs:    http://localhost:8080/docs
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: coach
+      POSTGRES_PASSWORD: coach_dev_password
+      POSTGRES_DB: coach_db
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U coach -d coach_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  chroma:
+    # Pin the version deliberately (Chroma's own docs recommend this) rather
+    # than floating on `latest`, so upgrades are a conscious choice.
+    image: chromadb/chroma:1.5.3
+    volumes:
+      - chroma_data:/data
+    ports:
+      - "8001:8000"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O- http://localhost:8000/api/v2/heartbeat || exit 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: ./backend
+    environment:
+      DATABASE_URL: postgresql+psycopg2://coach:coach_dev_password@postgres:5432/coach_db
+      CHROMA_HOST: chroma
+      CHROMA_PORT: 8000
+      GROQ_API_KEY: ${GROQ_API_KEY}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      chroma:
+        condition: service_healthy
+    ports:
+      - "8080:8000"
+    volumes:
+      # Persists the embedding cache and downloaded sentence-transformers
+      # model across container rebuilds, not just restarts.
+      - embed_cache:/app/.cache
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_URL: http://localhost:8080
+    depends_on:
+      - backend
+    ports:
+      - "3000:80"
+
+volumes:
+  postgres_data:
+  chroma_data:
+  embed_cache:
